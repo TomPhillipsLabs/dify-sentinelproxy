@@ -1,0 +1,79 @@
+identity:
+  name: "log_turn"
+  author: "tomphillipslabs"
+  label:
+    en_US: "Log Agent Turn"
+    zh_Hans: "Log Agent Turn"
+    pt_BR: "Log Agent Turn"
+    ja_JP: "Log Agent Turn"
+description:
+  human:
+    en_US: "Mirror one agent turn (system prompt, user input, model response) to SentinelProxy for self-healing evaluation."
+    zh_Hans: "Mirror one agent turn (system prompt, user input, model response) to SentinelProxy for self-healing evaluation."
+    pt_BR: "Mirror one agent turn (system prompt, user input, model response) to SentinelProxy for self-healing evaluation."
+    ja_JP: "Mirror one agent turn (system prompt, user input, model response) to SentinelProxy for self-healing evaluation."
+  llm: "Send an AI agent turn to SentinelProxy so it can detect hallucinations, prompt injection and PII leaks and return a hardened system prompt. Provide the user input, and optionally the model response, system prompt and latency."
+parameters:
+  - name: user_input
+    type: string
+    required: true
+    label:
+      en_US: "User Input"
+      zh_Hans: "User Input"
+      pt_BR: "User Input"
+      ja_JP: "User Input"
+    human_description:
+      en_US: "The user message for this turn."
+      zh_Hans: "The user message for this turn."
+      pt_BR: "The user message for this turn."
+      ja_JP: "The user message for this turn."
+    llm_description: "The user's message for this turn."
+    form: form
+  - name: llm_response
+    type: string
+    required: false
+    label:
+      en_US: "LLM Response"
+      zh_Hans: "LLM Response"
+      pt_BR: "LLM Response"
+      ja_JP: "LLM Response"
+    human_description:
+      en_US: "The model's output for this turn (optional but recommended)."
+      zh_Hans: "The model's output for this turn (optional but recommended)."
+      pt_BR: "The model's output for this turn (optional but recommended)."
+      ja_JP: "The model's output for this turn (optional but recommended)."
+    llm_description: "The model's response for this turn."
+    form: form
+  - name: system_prompt
+    type: string
+    required: false
+    label:
+      en_US: "System Prompt"
+      zh_Hans: "System Prompt"
+      pt_BR: "System Prompt"
+      ja_JP: "System Prompt"
+    human_description:
+      en_US: "The agent's system prompt — the thing SentinelProxy hardens."
+      zh_Hans: "The agent's system prompt — the thing SentinelProxy hardens."
+      pt_BR: "The agent's system prompt — the thing SentinelProxy hardens."
+      ja_JP: "The agent's system prompt — the thing SentinelProxy hardens."
+    llm_description: "The agent's system prompt."
+    form: form
+  - name: latency_ms
+    type: number
+    required: false
+    label:
+      en_US: "Latency (ms)"
+      zh_Hans: "Latency (ms)"
+      pt_BR: "Latency (ms)"
+      ja_JP: "Latency (ms)"
+    human_description:
+      en_US: "Round-trip latency of the LLM call in milliseconds, if you have it."
+      zh_Hans: "Round-trip latency of the LLM call in milliseconds, if you have it."
+      pt_BR: "Round-trip latency of the LLM call in milliseconds, if you have it."
+      ja_JP: "Round-trip latency of the LLM call in milliseconds, if you have it."
+    llm_description: "Latency of the call in milliseconds."
+    form: form
+extra:
+  python:
+    source: tools/sentinelproxy.py
